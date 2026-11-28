@@ -1,16 +1,16 @@
-import ClickableGameObject from '@/gameobjects/ClickableGameObject';
-import RotationStyle from '@/enums/RotationStyle';
+import ClickableGameObject from "@/gameobjects/ClickableGameObject";
+import RotationStyle from "@/enums/RotationStyle";
 
-import type DrawEvent from '@/events/DrawEvent';
-import type GameObjectSpawnEvent from '@/events/gameobject/GameObjectSpawnEvent';
+import type DrawEvent from "@/events/DrawEvent";
+import type GameObjectSpawnEvent from "@/events/gameobject/GameObjectSpawnEvent";
 
 /**
  * Represents sprite game object
- * 
+ *
  * @class
  * @group Game Objects
  * @author Tymon Woźniak
- * 
+ *
  */
 export class Sprite extends ClickableGameObject {
     /**

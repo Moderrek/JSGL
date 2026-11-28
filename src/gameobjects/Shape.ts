@@ -1,9 +1,9 @@
-import ClickableGameObject from '@/gameobjects/ClickableGameObject';
+import ClickableGameObject from "@/gameobjects/ClickableGameObject";
 
-import { DrawSettings, defaultDrawSettings } from '@/structs/DrawSettings';
-import ShapeType from '@/enums/ShapeType';
+import { DrawSettings, defaultDrawSettings } from "@/structs/DrawSettings";
+import ShapeType from "@/enums/ShapeType";
 
-import type DrawEvent from '@/events/DrawEvent';
+import type DrawEvent from "@/events/DrawEvent";
 
 /**
  * Represents drawable, clickable shape on canvas

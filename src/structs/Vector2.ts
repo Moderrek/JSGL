@@ -1,4 +1,4 @@
-import { IsInRange, Lerp, floor } from '@/utils/math/MathUtils';
+import { IsInRange, Lerp, floor } from "@/utils/math/MathUtils";
 
 /** @group Important Classes */
 export class Vector2 {
@@ -20,8 +20,8 @@ export class Vector2 {
      * @constructor
      */
     public constructor(x = 0, y = 0) {
-        if (typeof x !== 'number') throw new Error('X must be an number!');
-        if (typeof y !== 'number') throw new Error('Y must be an number!');
+        if (typeof x !== "number") throw new Error("X must be an number!");
+        if (typeof y !== "number") throw new Error("Y must be an number!");
         this.x = x;
         this.y = y;
     }
@@ -90,7 +90,9 @@ export class Vector2 {
         max: Vector2,
         point: Vector2,
     ): boolean {
-        return IsInRange(point.x, min.x, max.x) && IsInRange(point.y, min.y, max.y);
+        return (
+            IsInRange(point.x, min.x, max.x) && IsInRange(point.y, min.y, max.y)
+        );
     }
 
     /**
@@ -169,9 +171,9 @@ export class Vector2 {
         if (x instanceof Vector2) {
             this.x = x.x;
             this.y = x.y;
-        } else if (typeof x === 'number') {
+        } else if (typeof x === "number") {
             this.x = x;
-            if (y !== undefined && typeof y === 'number') {
+            if (y !== undefined && typeof y === "number") {
                 this.y = y;
             } else {
                 this.y = 0;
@@ -195,9 +197,9 @@ export class Vector2 {
             this.x += x.x;
             this.y += x.y;
         } else if (
-            typeof x === 'number' &&
+            typeof x === "number" &&
             y !== undefined &&
-            typeof y === 'number'
+            typeof y === "number"
         ) {
             this.x += x;
             this.y += y;
@@ -220,9 +222,9 @@ export class Vector2 {
             this.x -= x.x;
             this.y -= x.y;
         } else if (
-            typeof x === 'number' &&
+            typeof x === "number" &&
             y !== undefined &&
-            typeof y === 'number'
+            typeof y === "number"
         ) {
             this.x -= x;
             this.y -= y;
@@ -243,7 +245,7 @@ export class Vector2 {
         if (x instanceof Vector2) {
             this.x *= x.x;
             this.y *= x.y;
-        } else if (typeof x === 'number') {
+        } else if (typeof x === "number") {
             this.x *= x;
             this.y *= x;
         }
@@ -263,7 +265,7 @@ export class Vector2 {
         if (x instanceof Vector2) {
             this.x /= x.x;
             this.y /= x.y;
-        } else if (typeof x === 'number') {
+        } else if (typeof x === "number") {
             this.x /= x;
             this.y /= x;
         }
@@ -287,14 +289,14 @@ export class Vector2 {
             otherX = x.x;
             otherY = x.y;
         } else if (
-            typeof x === 'number' &&
+            typeof x === "number" &&
             y !== undefined &&
-            typeof y === 'number'
+            typeof y === "number"
         ) {
             otherX = x;
             otherY = y;
         } else {
-            throw new Error('Invalid params!');
+            throw new Error("Invalid params!");
         }
 
         return Math.hypot(this.x - otherX, this.y - otherY);

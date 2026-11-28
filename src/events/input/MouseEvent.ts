@@ -1,13 +1,13 @@
-import GameEvent from '@/events/GameEvent';
+import GameEvent from "@/events/GameEvent";
 
-import type Vector2 from '@/structs/Vector2';
+import type Vector2 from "@/structs/Vector2";
 
 /**
  * Event emitted when a mouse event occurs in the game.
  * Contains mouse position and state information.
- * 
+ *
  * @group Game Events
- * 
+ *
  */
 export type MouseEvent = GameEvent & {
     /**

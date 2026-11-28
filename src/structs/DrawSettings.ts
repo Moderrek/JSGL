@@ -1,5 +1,5 @@
-import { RotationStyle } from '../enums/RotationStyle';
-import { Shadow } from './Shadow';
+import { RotationStyle } from "../enums/RotationStyle";
+import { Shadow } from "./Shadow";
 
 /**
  * Represents renderer properties
@@ -46,15 +46,15 @@ export type DrawSettings = {
 };
 
 export const defaultDrawSettings: DrawSettings = {
-    color: '#000000',
-    borderColor: '#000000',
+    color: "#000000",
+    borderColor: "#000000",
     angle: 0,
     fill: true,
     border: false,
     alpha: 1,
     borderSize: 1,
     shadow: {
-        color: '',
+        color: "",
         offsetX: 0,
         offsetY: 0,
         blur: 0,

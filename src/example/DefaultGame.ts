@@ -1,10 +1,10 @@
-import { Game } from '../Game';
+import { Game } from "../Game";
 import {
     ExampleHTMLProperties,
     exampleHTMLDefaultProperties,
-} from '../structs/ExampleHTMLProperties';
-import { GameSettings, defaultGameSettings } from '../structs/GameSettings';
-import { ExampleHTML } from './ExampleHTML';
+} from "../structs/ExampleHTMLProperties";
+import { GameSettings, defaultGameSettings } from "../structs/GameSettings";
+import { ExampleHTML } from "./ExampleHTML";
 
 /**
  * Helps with creating game page.
@@ -28,9 +28,9 @@ export class DefaultGame {
             }
         }
         const canvas = pageProps.document.getElementById(
-            'gameCanvas',
+            "gameCanvas",
         ) as HTMLCanvasElement;
-        if (canvas === undefined) throw new Error('Cannot get canvas!');
+        if (canvas === undefined) throw new Error("Cannot get canvas!");
         const gameSettings = { ...defaultGameSettings, ...gameProps };
         gameSettings.canvas = canvas;
         const game = new Game(gameSettings);

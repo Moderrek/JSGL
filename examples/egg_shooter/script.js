@@ -1,37 +1,43 @@
 /**
- * Authors: 
+ * Authors:
  * Gofrrr <https://github.com/Gofrrr>
  * Moderr <https://github.com/Moderrek>
  */
-const game = JSGL.DefaultGame.Create({ grid: new JSGL.Vector2(8, 6)}, { backgroundColor: 'darkgrey' }, 1);
+const game = JSGL.DefaultGame.Create(
+    { grid: new JSGL.Vector2(8, 6) },
+    { backgroundColor: "darkgrey" },
+    1,
+);
 
-game.LoadResource('image', 'multitasker', './Multitasker.png');
+game.LoadResource("image", "multitasker", "./Multitasker.png");
 
-game.on('draw', (event) => {
-    event.renderer.fill('white');
+game.on("draw", event => {
+    event.renderer.fill("white");
 });
 
 class Egg extends JSGL.Sprite {
     speed;
 
-    Start(){
+    Start() {
         this.speed = Math.random() / 1000;
-        this.texture = game.GetImage('multitasker');
+        this.texture = game.GetImage("multitasker");
         this.toRandomPos();
     }
-    OnMouseClick(){
+    OnMouseClick() {
         this.killAndSpawn();
-        game.PlaySound('./pop.mp3');
+        game.PlaySound("./pop.mp3");
     }
-    Update(event){
-        this.transform.translate(JSGL.Vector2.up.multiply(event.deltaTime + this.speed));
+    Update(event) {
+        this.transform.translate(
+            JSGL.Vector2.up.multiply(event.deltaTime + this.speed),
+        );
         this.transform.eulerAngles += 50 * event.deltaTime;
-        if(this.transform.position.y > 7){
+        if (this.transform.position.y > 7) {
             this.killAndSpawn();
         }
     }
 
-    toRandomPos(){
+    toRandomPos() {
         this.transform.set(game.GetRandomPosition());
         this.transform.position.y = -(2 * Math.random());
     }
@@ -42,7 +48,7 @@ class Egg extends JSGL.Sprite {
     }
 }
 
-function spawnEgg(){
+function spawnEgg() {
     const egg = new Egg();
     game.AddGameObject(egg);
 }

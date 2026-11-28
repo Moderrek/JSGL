@@ -1,12 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from "vitest";
 
-import Vector2 from '@/structs/Vector2';
-import Transform from '@/structs/Transform';
+import Vector2 from "@/structs/Vector2";
+import Transform from "@/structs/Transform";
 
 const grid = new Vector2(100, 100);
 
-describe('Transform.ifOnEdgeBounce', () => {
-    it('reflects angle on the left edge', () => {
+describe("Transform.ifOnEdgeBounce", () => {
+    it("reflects angle on the left edge", () => {
         const transform = new Transform(-1, 10, 10, 10, 30);
 
         transform.ifOnEdgeBounce(grid);
@@ -16,7 +16,7 @@ describe('Transform.ifOnEdgeBounce', () => {
         expect(transform.eulerAngles).toBe(150);
     });
 
-    it('reflects angle on the top edge', () => {
+    it("reflects angle on the top edge", () => {
         const transform = new Transform(10, -1, 10, 10, 30);
 
         transform.ifOnEdgeBounce(grid);
@@ -26,7 +26,7 @@ describe('Transform.ifOnEdgeBounce', () => {
         expect(transform.eulerAngles).toBe(-30);
     });
 
-    it('reflects angle on a corner hit', () => {
+    it("reflects angle on a corner hit", () => {
         const transform = new Transform(-1, -1, 10, 10, 30);
 
         transform.ifOnEdgeBounce(grid);
@@ -36,7 +36,7 @@ describe('Transform.ifOnEdgeBounce', () => {
         expect(transform.eulerAngles).toBe(-150);
     });
 
-    it('does nothing when inside the grid', () => {
+    it("does nothing when inside the grid", () => {
         const transform = new Transform(10, 10, 10, 10, 30);
 
         transform.ifOnEdgeBounce(grid);

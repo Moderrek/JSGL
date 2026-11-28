@@ -1,5 +1,5 @@
-import GameEvent from '@/events/GameEvent';
-import { Listener, ListenerID } from '@/structs/Listener';
+import GameEvent from "@/events/GameEvent";
+import { Listener, ListenerID } from "@/structs/Listener";
 
 export type SignalChannel = string;
 
@@ -50,7 +50,10 @@ export class Signals {
      * @param callback - Callback function to execute when event is emitted
      * @returns Listener ID for removal via off()
      */
-    on(channel: SignalChannel, callback: (event: GameEvent) => void): ListenerID {
+    on(
+        channel: SignalChannel,
+        callback: (event: GameEvent) => void,
+    ): ListenerID {
         // Auto-generate a unique listener ID
         const id: ListenerID = this._generateListenerId();
 
@@ -78,7 +81,7 @@ export class Signals {
      * @returns True if listener was found and removed, false otherwise
      */
     off(listenerId: ListenerID): boolean {
-        const index = this.listeners.findIndex((l) => l.id === listenerId);
+        const index = this.listeners.findIndex(l => l.id === listenerId);
         if (index === -1) return false;
 
         const listener = this.listeners[index];
@@ -87,7 +90,7 @@ export class Signals {
         const channelListeners = this.listenersByChannel.get(listener.channel);
         if (channelListeners) {
             const channelIndex = channelListeners.findIndex(
-                (l) => l.id === listenerId
+                l => l.id === listenerId,
             );
             if (channelIndex !== -1) {
                 channelListeners.splice(channelIndex, 1);
@@ -109,7 +112,7 @@ export class Signals {
         if (channelListeners) {
             for (const listener of channelListeners) {
                 const index = this.listeners.findIndex(
-                    (l) => l.id === listener.id
+                    l => l.id === listener.id,
                 );
                 if (index !== -1) {
                     this.listeners.splice(index, 1);

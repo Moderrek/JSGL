@@ -1,21 +1,20 @@
-import Sprite from '@/gameobjects/Sprite';
+import Sprite from "@/gameobjects/Sprite";
 
-import type Game from '@/Game';
-import type GameObjectSpawnEvent from '@/events/gameobject/GameObjectSpawnEvent';
+import type Game from "@/Game";
+import type GameObjectSpawnEvent from "@/events/gameobject/GameObjectSpawnEvent";
 
 /**
  * Represents simple sprite game object with texture from resources
- * 
+ *
  * @class
  * @group Game Objects
  * @author Tymon Woźniak
- * 
+ *
  * @example
  * const mySprite = new SimpleSprite('my-image');
- * 
+ *
  */
 export class SimpleSprite extends Sprite {
-
     private _resourceUid: string;
     private _isTextureLoaded = false;
 

@@ -29,9 +29,9 @@ export type TextSettings = {
  * };
  */
 export const defaultTextSettings: TextSettings = {
-    content: '',
-    font: '16px sans-serif',
-    color: '#000000',
+    content: "",
+    font: "16px sans-serif",
+    color: "#000000",
 };
 
 export default TextSettings;

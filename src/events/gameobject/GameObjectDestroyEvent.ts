@@ -1,4 +1,4 @@
-import GameEvent from '@/events/GameEvent';
+import GameEvent from "@/events/GameEvent";
 
 /**
  * Invoked at game object destroy

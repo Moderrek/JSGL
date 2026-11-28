@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import DrawableGameObject from '@/gameobjects/DrawableGameObject';
+import DrawableGameObject from "@/gameobjects/DrawableGameObject";
 
-import type MouseEvent from '@/events/input/MouseEvent';
+import type MouseEvent from "@/events/input/MouseEvent";
 
 /**
  * Represents clickable and drawable game object
- * 
+ *
  * @class
  * @group Game Objects
  * @author Tymon Woźniak

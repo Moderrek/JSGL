@@ -1,4 +1,3 @@
-
 /**
  * Executes callback every delay milliseconds for count times.
  * @param callback - Function to execute
@@ -10,8 +9,7 @@
 export function DelayedFor(callback: () => void, delay: number, count: number) {
     let i = 0;
     const taskId = setInterval(() => {
-        if (++i === count)
-            clearInterval(taskId);
+        if (++i === count) clearInterval(taskId);
         callback();
     }, delay);
 }

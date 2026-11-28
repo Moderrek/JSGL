@@ -1,13 +1,17 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import Transform from '@/structs/Transform';
+import Transform from "@/structs/Transform";
 
-import { TickEvent, GameObjectSpawnEvent, GameObjectDestroyEvent } from '@/events';
+import {
+    TickEvent,
+    GameObjectSpawnEvent,
+    GameObjectDestroyEvent,
+} from "@/events";
 
 export type GameObjectId = string;
 
 export function generateId(): GameObjectId {
-    return crypto.getRandomValues(new Uint32Array(4)).join('-');
+    return crypto.getRandomValues(new Uint32Array(4)).join("-");
 }
 
 /**
@@ -15,11 +19,11 @@ export function generateId(): GameObjectId {
  * Which can be extended to create more complex game objects, like {@link Sprite} or {@link Shape}.
  * It is the base class for all game objects in JSGL, and it is not drawable by itself,
  * but it can be extended to create drawable game objects, like {@link DrawableGameObject}.
- * 
+ *
  * @class
  * @group Game Objects
  * @author Tymon Woźniak
- * 
+ *
  * @example
  * class MyGameObject extends GameObject {
  *     Start(event: GameObjectSpawnEvent) {

@@ -1,11 +1,11 @@
-import { Game } from '../Game';
-import { Sprite } from '../gameobjects/Sprite';
-import { Vector2 } from '../structs/Vector2';
-import { DrawSettings, defaultDrawSettings } from '../structs/DrawSettings';
-import { ClickableGameObject } from '../gameobjects/ClickableGameObject';
-import { Clamp01 } from '../utils/math/MathUtils';
-import { RotationStyle } from '../enums/RotationStyle';
-import { Rotation } from '../structs/Rotation';
+import { Game } from "../Game";
+import { Sprite } from "../gameobjects/Sprite";
+import { Vector2 } from "../structs/Vector2";
+import { DrawSettings, defaultDrawSettings } from "../structs/DrawSettings";
+import { ClickableGameObject } from "../gameobjects/ClickableGameObject";
+import { Clamp01 } from "../utils/math/MathUtils";
+import { RotationStyle } from "../enums/RotationStyle";
+import { Rotation } from "../structs/Rotation";
 
 /**
  * Class represents Game Renderer.
@@ -41,11 +41,11 @@ export class Renderer {
      */
     public resizeCanvas() {
         if (!(this.handler.canvas instanceof HTMLCanvasElement))
-            throw new Error('Cannot resize undefined canvas!');
+            throw new Error("Cannot resize undefined canvas!");
 
         const canvas = this.handler.canvas;
         const parent = canvas.parentElement;
-        if (parent == null) throw new Error('Parent cannot be null!');
+        if (parent == null) throw new Error("Parent cannot be null!");
         const maxWidth = parent.clientWidth;
         const maxHeight = parent.clientHeight;
 
@@ -90,9 +90,9 @@ export class Renderer {
      * Gets the {@link CanvasRenderingContext2D}.
      */
     public get ctx(): CanvasRenderingContext2D {
-        const context = this.handler.canvas.getContext('2d');
+        const context = this.handler.canvas.getContext("2d");
         if (context == null)
-            throw new Error('There was a problem during getting the context');
+            throw new Error("There was a problem during getting the context");
         return context;
     }
 
@@ -359,7 +359,7 @@ export class Renderer {
                 this.canvasHeight,
             );
             return;
-        } else if (typeof content === 'string') {
+        } else if (typeof content === "string") {
             this.setContextSettings(
                 this.combineDrawSettings({ color: content }),
             );
@@ -417,7 +417,7 @@ export class Renderer {
      */
     drawSprite(sprite: Sprite): boolean {
         if (sprite.texture === undefined || sprite.texture === null) {
-            console.warn('The Sprite ', sprite, ' has not assigned texture!');
+            console.warn("The Sprite ", sprite, " has not assigned texture!");
             return false;
         }
         if (!(sprite.texture instanceof HTMLImageElement)) {
@@ -456,15 +456,15 @@ export class Renderer {
         const center = clickableObject.transform.positionCenter;
         const scale = clickableObject.transform.scale;
         this.drawRectangle(pos.x, pos.y, scale.x, scale.y, {
-            borderColor: 'red',
+            borderColor: "red",
             fill: false,
             border: true,
         });
         this.drawLine(pos.x, pos.y, pos.x + scale.x, pos.y + scale.y, {
-            borderColor: 'red',
+            borderColor: "red",
         });
         this.drawLine(pos.x + scale.x, pos.y, pos.x, pos.y + scale.y, {
-            borderColor: 'red',
+            borderColor: "red",
         });
         const angle = Rotation.ToRadians(clickableObject.transform.eulerAngles);
         this.drawArrow(
@@ -472,7 +472,7 @@ export class Renderer {
             center.y,
             center.x + (scale.x / 2) * Math.cos(angle),
             center.y + (scale.y / 2) * Math.sin(angle),
-            { color: 'red', borderColor: 'red' },
+            { color: "red", borderColor: "red" },
         );
     }
 

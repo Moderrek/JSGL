@@ -1,7 +1,7 @@
 import {
     ExampleHTMLProperties,
     exampleHTMLDefaultProperties,
-} from '../structs/ExampleHTMLProperties';
+} from "../structs/ExampleHTMLProperties";
 
 /**
  * Helps with creating game page.
@@ -29,9 +29,9 @@ export class ExampleHTML {
                 'align-items: center;justify-content: center;flex-direction: column;">' +
                 '<canvas id="gameCanvas">Your browser does not support the HTML 5 canvas.</canvas></div>',
         );
-        props.document.body.style.height = '100vh';
-        props.document.body.style.width = '100vw';
-        props.document.body.style.margin = '0';
+        props.document.body.style.height = "100vh";
+        props.document.body.style.width = "100vw";
+        props.document.body.style.margin = "0";
         if (props.backgroundColor !== undefined)
             props.document.body.style.backgroundColor = props.backgroundColor;
     }

@@ -1,6 +1,6 @@
 export enum RotationStyle {
-    dontRotate = 'dontRotate',
-    allAround = 'allAround',
+    dontRotate = "dontRotate",
+    allAround = "allAround",
 }
 
 export default RotationStyle;

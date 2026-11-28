@@ -1,25 +1,28 @@
 /*
   https://moderrek.github.io/JSGLDoc/
  */
-const game = JSGL.DefaultGame.Create({ grid: new JSGL.Vector2(15, 15)}, { backgroundColor: 'black' });
+const game = JSGL.DefaultGame.Create(
+    { grid: new JSGL.Vector2(15, 15) },
+    { backgroundColor: "black" },
+);
 
 // When the game is drawn we are filling the background with white color.
-game.on('draw', (event) => {
-    event.renderer.fillFrame({ color: 'white' });
+game.on("draw", event => {
+    event.renderer.fillFrame({ color: "white" });
 });
 
 class BouncingRect extends JSGL.Shape {
-    Start(){
-        this.transform.set(game.GetRandomPosition());     // sets random position on the grid
-        this.showHitbox = true;                           // shows hitbox for better visibility of bouncing
-        this.properties.color = 'black';                  // sets color of the rectangle to black
+    Start() {
+        this.transform.set(game.GetRandomPosition()); // sets random position on the grid
+        this.showHitbox = true; // shows hitbox for better visibility of bouncing
+        this.properties.color = "black"; // sets color of the rectangle to black
         this.transform.eulerAngles = 360 * Math.random(); // sets random rotation angle in degrees
     }
-    Update(event){
+    Update(event) {
         this.transform.eulerAngles += 45 * event.deltaTime; // adds 45 degrees per second to the rotation
         this.transform.translate(
-            this.transform.forward.multiply(5 * event.deltaTime) // moves forward with speed of 5 units per second
-        )
+            this.transform.forward.multiply(5 * event.deltaTime), // moves forward with speed of 5 units per second
+        );
         this.transform.ifOnEdgeBounce(event.game.grid); // bounces on the edge of the grid
     }
 }

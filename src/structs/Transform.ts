@@ -1,6 +1,6 @@
-import Vector2 from '@/structs/Vector2';
-import { Rotation, RotationType } from '@/structs/Rotation';
-import { Clamp } from '@/utils/math/MathUtils';
+import Vector2 from "@/structs/Vector2";
+import { Rotation, RotationType } from "@/structs/Rotation";
+import { Clamp } from "@/utils/math/MathUtils";
 
 /** @group Important Classes */
 export class Transform {
@@ -132,9 +132,9 @@ export class Transform {
             this.position.x = x.x;
             this.position.y = x.y;
         } else if (
-            typeof x === 'number' &&
+            typeof x === "number" &&
             y !== undefined &&
-            typeof y === 'number'
+            typeof y === "number"
         ) {
             // x, y set
             this.position.x = x;
@@ -145,7 +145,7 @@ export class Transform {
         if (x === undefined) return;
         if (x instanceof Vector2) {
             this.position.x = x.x;
-        } else if (typeof x === 'number') {
+        } else if (typeof x === "number") {
             this.position.x = x;
         }
     }
@@ -153,7 +153,7 @@ export class Transform {
         if (y === undefined) return;
         if (y instanceof Vector2) {
             this.position.y = y.y;
-        } else if (typeof y === 'number') {
+        } else if (typeof y === "number") {
             this.position.y = y;
         }
     }
@@ -176,9 +176,9 @@ export class Transform {
             this.position.x += x.x;
             this.position.y += x.y;
         } else if (
-            typeof x === 'number' &&
+            typeof x === "number" &&
             y !== undefined &&
-            typeof y === 'number'
+            typeof y === "number"
         ) {
             // x, y translate
             this.position.x += x;
@@ -200,7 +200,7 @@ export class Transform {
         if (x === undefined) return;
         if (x instanceof Vector2) {
             this.position.x += x.x;
-        } else if (typeof x === 'number') {
+        } else if (typeof x === "number") {
             this.position.x += x;
         }
     }
@@ -219,7 +219,7 @@ export class Transform {
         if (y === undefined) return;
         if (y instanceof Vector2) {
             this.position.y += y.y;
-        } else if (typeof y === 'number') {
+        } else if (typeof y === "number") {
             this.position.y += y;
         }
     }

@@ -1,23 +1,23 @@
-import Input from '@/Input';
-import Signals, { type SignalChannel } from '@/events/Signals';
-import Renderer from '@/drawing/Renderer';
-import { Resource, ResourceType } from '@/structs/Resource';
-import { GameSettings, defaultGameSettings } from '@/structs/GameSettings';
-import Vector2 from '@/structs/Vector2';
+import Input from "@/Input";
+import Signals, { type SignalChannel } from "@/events/Signals";
+import Renderer from "@/drawing/Renderer";
+import { Resource, ResourceType } from "@/structs/Resource";
+import { GameSettings, defaultGameSettings } from "@/structs/GameSettings";
+import Vector2 from "@/structs/Vector2";
 
-import GameObject from '@/gameobjects/GameObject';
-import ClickableGameObject from '@/gameobjects/ClickableGameObject';
-import DrawableGameObject from '@/gameobjects/DrawableGameObject';
+import GameObject from "@/gameobjects/GameObject";
+import ClickableGameObject from "@/gameobjects/ClickableGameObject";
+import DrawableGameObject from "@/gameobjects/DrawableGameObject";
 
-import GameEvent from '@/events/GameEvent';
-import MouseEvent from '@/events/input/MouseEvent';
-import GameObjectSpawnEvent from '@/events/gameobject/GameObjectSpawnEvent';
-import GameObjectDestroyEvent from '@/events/gameobject/GameObjectDestroyEvent';
-import DrawEvent from '@/events/DrawEvent';
-import TickEvent from '@/events/TickEvent';
-import GameStartEvent from '@/events/GameStartEvent';
+import GameEvent from "@/events/GameEvent";
+import MouseEvent from "@/events/input/MouseEvent";
+import GameObjectSpawnEvent from "@/events/gameobject/GameObjectSpawnEvent";
+import GameObjectDestroyEvent from "@/events/gameobject/GameObjectDestroyEvent";
+import DrawEvent from "@/events/DrawEvent";
+import TickEvent from "@/events/TickEvent";
+import GameStartEvent from "@/events/GameStartEvent";
 
-import { IsInRange, RandomInRange, floor } from '@/utils/math/MathUtils';
+import { IsInRange, RandomInRange, floor } from "@/utils/math/MathUtils";
 
 /**
  * @group Important Classes
@@ -43,13 +43,13 @@ export class Game {
         if (this.gameSettings.canvas !== undefined) {
             this.canvas = this.gameSettings.canvas;
         } else {
-            throw new Error('Cannot assign canvas.');
+            throw new Error("Cannot assign canvas.");
         }
 
         if (this.gameSettings.grid !== undefined) {
             this.grid = this.gameSettings.grid;
         } else {
-            throw new Error('Cannot assign grid.');
+            throw new Error("Cannot assign grid.");
         }
 
         // Initialize input and register canvas events
@@ -57,7 +57,7 @@ export class Game {
         this._registerCanvasEvents();
 
         if (this.gameSettings.autoResize) {
-            window.addEventListener('resize', () => {
+            window.addEventListener("resize", () => {
                 this.renderer.resizeCanvas();
                 this.Update();
             });
@@ -84,35 +84,39 @@ export class Game {
     }
 
     private _registerCanvasEvents() {
-        this.canvas.addEventListener('mousemove', event => {
+        this.canvas.addEventListener("mousemove", event => {
             this.mouseMoveHandler(this, event);
         });
-        document.addEventListener('mouseup', () => {
+        document.addEventListener("mouseup", () => {
             this.mouseUpHandler(this);
         });
-        document.addEventListener('mousedown', () => {
+        document.addEventListener("mousedown", () => {
             this.mouseDownHandler(this);
         });
-        this.canvas.addEventListener('click', () => {
+        this.canvas.addEventListener("click", () => {
             this.mouseClickHandler(this);
         });
         // Appends mouse wheel listener to canvas
-        this.canvas.addEventListener('wheel', event => {
+        this.canvas.addEventListener(
+            "wheel",
+            event => {
                 this.mouseWheelHandler(this, event);
-        }, { passive: false });
+            },
+            { passive: false },
+        );
 
-        document.addEventListener('keydown', event => {
+        document.addEventListener("keydown", event => {
             if (event.defaultPrevented) return;
             event.preventDefault();
             // TODO: create function to convert event.code to key name
-            const code = event.code.toLowerCase().replace('key', '');
+            const code = event.code.toLowerCase().replace("key", "");
             this.input.keysDown.add(code);
-        }); 
-        document.addEventListener('keyup', event => {
+        });
+        document.addEventListener("keyup", event => {
             if (event.defaultPrevented) return;
             event.preventDefault();
             // TODO: create function to convert event.code to key name
-            const code = event.code.toLowerCase().replace('key', '');
+            const code = event.code.toLowerCase().replace("key", "");
             this.input.keysUp.add(code);
         });
     }
@@ -156,7 +160,7 @@ export class Game {
             this._tempMouseWheelDeltaY,
         );
         if (this._tempMouseWheelDeltaY !== 0) {
-            this.emit('mouseScroll', mouseEvent);
+            this.emit("mouseScroll", mouseEvent);
         }
         this._tempMouseWheelDeltaY = 0;
 
@@ -164,8 +168,8 @@ export class Game {
             game: this,
             input: this.input,
         };
-        if (this.input.keysDown.size > 0) this.emit('keyDown', keyEvent);
-        if (this.input.keysUp.size > 0) this.emit('keyUp', keyEvent);
+        if (this.input.keysDown.size > 0) this.emit("keyDown", keyEvent);
+        if (this.input.keysUp.size > 0) this.emit("keyUp", keyEvent);
 
         // Update
         for (const gameObject of this.gameObjects) {
@@ -205,7 +209,7 @@ export class Game {
                 renderer: this.renderer,
                 game: this,
             };
-            this.emit('draw', drawEvent);
+            this.emit("draw", drawEvent);
             for (const gameObject of this.gameObjects) {
                 if (!gameObject.enabled) continue;
                 if (!(gameObject instanceof DrawableGameObject)) continue;
@@ -252,7 +256,7 @@ export class Game {
     StartGameLoop() {
         if (this._isPlaying) {
             console.warn(
-                'Cannot start new game loop when the game loop exists.',
+                "Cannot start new game loop when the game loop exists.",
             );
             return;
         }
@@ -266,7 +270,7 @@ export class Game {
      */
     StopGameLoop() {
         console.warn(
-            'Stopped the game loop! Restarting the game loop will cause a time skip.',
+            "Stopped the game loop! Restarting the game loop will cause a time skip.",
         );
         this._isPlaying = false;
     }
@@ -276,7 +280,7 @@ export class Game {
      */
     Start() {
         this.StartGameLoop();
-        this.emit('start', { game: this });
+        this.emit("start", { game: this });
     }
 
     /**
@@ -297,14 +301,14 @@ export class Game {
             if (this._isPlaying)
                 reject(
                     new Error(
-                        'Cannot load and start game because the game loop currently exists!',
+                        "Cannot load and start game because the game loop currently exists!",
                     ),
                 );
             const whenLoaded = () => {
                 this.Start();
                 resolve({ game: this });
             };
-            this.on('loadAllResources', whenLoaded);
+            this.on("loadAllResources", whenLoaded);
             try {
                 setTimeout(() => {
                     this.LoadAllResources();
@@ -318,8 +322,9 @@ export class Game {
     // Signals
     private readonly _signals: Signals = new Signals();
 
-    emit = (channel: SignalChannel, event: GameEvent) => this._signals.emit(channel, event);
-    
+    emit = (channel: SignalChannel, event: GameEvent) =>
+        this._signals.emit(channel, event);
+
     /**
      * Appends listener to event channel.
      * @method
@@ -328,7 +333,8 @@ export class Game {
      * @example
      * game.on('channel', () => { console.log('received!') });
      */
-    on = (channel: SignalChannel, callback: (event: GameEvent) => void) => this._signals.on(channel, callback);
+    on = (channel: SignalChannel, callback: (event: GameEvent) => void) =>
+        this._signals.on(channel, callback);
 
     // Resources
     resources: Map<string, Resource> = new Map();
@@ -344,7 +350,7 @@ export class Game {
      * game.LoadResource('image', 'player', './resources/img/player.png');
      */
     LoadResource(type: ResourceType, uid: string, path: string) {
-        if (type === 'image') {
+        if (type === "image") {
             this.resources.set(uid, {
                 uid: uid,
                 type: type,
@@ -353,7 +359,7 @@ export class Game {
                 loaded: false,
             });
         } else {
-            throw new Error('Unknown resource type.');
+            throw new Error("Unknown resource type.");
         }
         this.LoadAllResources();
     }
@@ -380,7 +386,7 @@ export class Game {
      */
     GetResource(uid: string): Resource {
         const res = this.resources.get(uid);
-        if (res === undefined) throw new Error('Resource not loaded!');
+        if (res === undefined) throw new Error("Resource not loaded!");
         return res;
     }
     /**
@@ -393,7 +399,7 @@ export class Game {
      */
     GetImage(uid: string): object | undefined {
         const res = this.GetResource(uid);
-        if (res.type !== 'image') return undefined;
+        if (res.type !== "image") return undefined;
         if (!res.loaded) return undefined;
         return res.object;
     }
@@ -402,7 +408,7 @@ export class Game {
      */
     LoadAllResources() {
         if (this.resources.size === 0) {
-            this._signals.emit('loadAllResources', { game: this });
+            this._signals.emit("loadAllResources", { game: this });
             this._isLoadedAllResources = true;
             return;
         }
@@ -411,23 +417,23 @@ export class Game {
             resourcesCount -= 1;
             if (resourcesCount === 0) {
                 if (!this._isLoadedAllResources) {
-                    this._signals.emit('loadAllResources', { game: this });
+                    this._signals.emit("loadAllResources", { game: this });
                     this._isLoadedAllResources = true;
                 }
             }
         };
         this.resources.forEach(resource => {
             if (resource.loaded) return;
-            if (resource.type === 'image') {
+            if (resource.type === "image") {
                 // Loading image
                 const image = new Image();
                 image.src = resource.path;
-                image.addEventListener('error', () => {
+                image.addEventListener("error", () => {
                     resource.loaded = false;
                     console.error(`Cannot load ${resource.uid} resource.`);
                     resourceLoaded();
                 });
-                image.addEventListener('load', () => {
+                image.addEventListener("load", () => {
                     resource.object = image;
                     resource.loaded = true;
                     resourceLoaded();
@@ -464,10 +470,10 @@ export class Game {
      */
     AddGameObject(gameObject: GameObject): GameObject {
         if (!(gameObject instanceof GameObject))
-            throw new Error('Cannot add not GameObject!');
+            throw new Error("Cannot add not GameObject!");
         for (const otherGameObjects of this.gameObjects) {
             if (gameObject.id === otherGameObjects.id)
-                throw new Error('Cannot add this same GameObject!');
+                throw new Error("Cannot add this same GameObject!");
         }
         if (gameObject.name === undefined)
             gameObject.name = gameObject.constructor.name;
@@ -478,7 +484,7 @@ export class Game {
             gameObjectId: gameObject.id,
         };
         gameObject.Start(gameObjectSpawnEvent);
-        this.emit('spawnedGameObject', gameObjectSpawnEvent);
+        this.emit("spawnedGameObject", gameObjectSpawnEvent);
         return gameObject;
     }
     /**
@@ -491,7 +497,7 @@ export class Game {
      */
     DestroyGameObjectByRef(gameObject: GameObject) {
         if (!(gameObject instanceof GameObject))
-            throw new Error('Param gameObject must be an GameObject object!');
+            throw new Error("Param gameObject must be an GameObject object!");
         const index = this.gameObjects.indexOf(gameObject);
         if (index === -1) return;
         const onDestroyEvent: GameObjectDestroyEvent = {
@@ -509,7 +515,7 @@ export class Game {
      * game.DestroyGameObjectById('51870300-4187221613-3012590175-3461657014');
      */
     DestroyGameObjectById(id: string) {
-        if (typeof id !== 'string') throw new Error('Param id must be string!');
+        if (typeof id !== "string") throw new Error("Param id must be string!");
         const gameObject = this.GetGameObjectById(id);
         if (gameObject === undefined) return;
         const index = this.gameObjects.findIndex(
@@ -531,11 +537,11 @@ export class Game {
      * game.DestroyGameObjectByIndex(0);
      */
     DestroyGameObjectByIndex(index: number) {
-        if (typeof index !== 'number')
-            throw new Error('Param index must be number!');
-        if (index < 0) throw new Error('Index cannot be lower than 0!');
+        if (typeof index !== "number")
+            throw new Error("Param index must be number!");
+        if (index < 0) throw new Error("Index cannot be lower than 0!");
         if (index >= this.gameObjects.length)
-            throw new Error('Index cannot be bigger than maximum index!');
+            throw new Error("Index cannot be bigger than maximum index!");
         const onDestroyEvent: GameObjectDestroyEvent = {
             game: this,
         };
@@ -551,8 +557,8 @@ export class Game {
      * game.GetGameObjectsByType(JSGL.Shape);
      */
     GetGameObjectsByType(type: object): Array<GameObject> {
-        if (typeof type != 'function' || !(type instanceof Object))
-            throw new Error('Type must be an object!');
+        if (typeof type != "function" || !(type instanceof Object))
+            throw new Error("Type must be an object!");
         const result = [];
         for (const gameObject of this.gameObjects) {
             if (gameObject instanceof type) result.push(gameObject);
@@ -568,8 +574,8 @@ export class Game {
      * game.GetGameObjectsByName('exampleName');
      */
     GetGameObjectsByName(name: string): Array<GameObject> {
-        if (typeof name != 'string')
-            throw new Error('Name of object must be string!');
+        if (typeof name != "string")
+            throw new Error("Name of object must be string!");
         const result = [];
         for (const gameObject of this.gameObjects) {
             if (gameObject.name === name) result.push(gameObject);
@@ -585,8 +591,8 @@ export class Game {
      * game.GetGameObjectsByTag('exampleTag');
      */
     GetGameObjectsByTag(tag: string): Array<GameObject> {
-        if (typeof tag != 'string')
-            throw new Error('Name of object must be string!');
+        if (typeof tag != "string")
+            throw new Error("Name of object must be string!");
         const result = [];
         for (const gameObject of this.gameObjects) {
             if (gameObject.tag === tag) result.push(gameObject);
@@ -602,8 +608,8 @@ export class Game {
      * game.GetGameObjectById('51870300-4187221613-3012590175-3461657014');
      */
     GetGameObjectById(id: string): GameObject | undefined {
-        if (typeof id !== 'string')
-            throw new Error('Param id must be a string!');
+        if (typeof id !== "string")
+            throw new Error("Param id must be a string!");
         for (const gameObject of this.gameObjects) {
             if (gameObject.id === id) return gameObject;
         }
@@ -622,8 +628,8 @@ export class Game {
      */
     PlaySound(path: string, loop = false, volume = 1) {
         const audio = new Audio();
-        const src = document.createElement('source');
-        src.type = 'audio/mpeg';
+        const src = document.createElement("source");
+        src.type = "audio/mpeg";
         src.src = path;
         audio.appendChild(src);
         audio.loop = loop;
@@ -733,10 +739,10 @@ export class Game {
         game.input.mousePreciseWorldPosition = worldPosition.clone();
         worldPosition.floor();
         game.input.mouseWorldPosition = worldPosition;
-        
+
         // Emit event
         const mouseEvent = game.constructMouseEvent();
-        game.emit('mouseMove', mouseEvent);
+        game.emit("mouseMove", mouseEvent);
     }
     private mouseDownHandler(game: Game) {
         const gameMouseEvent: MouseEvent = game.constructMouseEvent();
@@ -744,7 +750,7 @@ export class Game {
         const hoveredGameObject = this.mouseHoveredGameObject;
         if (hoveredGameObject !== undefined)
             hoveredGameObject.OnMouseDown(gameMouseEvent);
-        game.emit('mouseDown', gameMouseEvent);
+        game.emit("mouseDown", gameMouseEvent);
     }
     private mouseUpHandler(game: Game) {
         const gameMouseEvent: MouseEvent = game.constructMouseEvent();
@@ -752,14 +758,14 @@ export class Game {
         const hoveredGameObject = this.mouseHoveredGameObject;
         if (hoveredGameObject !== undefined)
             hoveredGameObject.OnMouseUp(gameMouseEvent);
-        game.emit('mouseUp', gameMouseEvent);
+        game.emit("mouseUp", gameMouseEvent);
     }
     private mouseClickHandler(game: Game) {
         const gameMouseEvent: MouseEvent = game.constructMouseEvent();
         const hoveredGameObject = this.mouseHoveredGameObject;
         if (hoveredGameObject !== undefined)
             hoveredGameObject.OnMouseClick(gameMouseEvent);
-        game.emit('mouseClick', gameMouseEvent);
+        game.emit("mouseClick", gameMouseEvent);
     }
     private _tempMouseWheelDeltaY = 0;
     private mouseWheelHandler(game: Game, event: WheelEvent) {

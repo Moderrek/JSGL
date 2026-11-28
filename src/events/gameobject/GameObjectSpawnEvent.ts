@@ -1,4 +1,4 @@
-import GameEvent from '@/events/GameEvent';
+import GameEvent from "@/events/GameEvent";
 
 /**
  * Invoked at game object spawn
@@ -12,4 +12,3 @@ export type GameObjectSpawnEvent = GameEvent & {
 };
 
 export default GameObjectSpawnEvent;
-

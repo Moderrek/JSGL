@@ -10,8 +10,8 @@
  * console.log(rotation.eulerAngles); // Outputs: 180
  */
 export enum RotationType {
-    DEGREES = 'DEGREES',
-    RADIANS = 'RADIANS',
+    DEGREES = "DEGREES",
+    RADIANS = "RADIANS",
 }
 
 /**
@@ -44,7 +44,7 @@ export class Rotation {
                 this._degrees = Rotation.ToDegrees(rotation.value);
                 break;
             default:
-                throw new Error('Cannot recognize rotation type!');
+                throw new Error("Cannot recognize rotation type!");
         }
     }
 

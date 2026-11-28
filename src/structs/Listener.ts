@@ -1,4 +1,4 @@
-import GameEvent from '@/events/GameEvent';
+import GameEvent from "@/events/GameEvent";
 
 export type ListenerID = string;
 
@@ -24,4 +24,3 @@ export type Listener = {
 };
 
 export default Listener;
-
