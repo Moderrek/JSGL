@@ -1,0 +1,6 @@
+dist/
+docs/
+node_modules/
+bun.lock
+package-lock.json
+pnpm-lock.yaml
