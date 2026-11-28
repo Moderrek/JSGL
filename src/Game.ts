@@ -558,7 +558,7 @@ export class Game {
      * game.GetGameObjectsByType(JSGL.Shape);
      */
     GetGameObjectsByType(type: object): Array<GameObject> {
-        if (typeof type != "function" || !(type instanceof Object))
+        if (typeof type !== "function" || !(type instanceof Object))
             throw new Error("Type must be an object!");
         const result = [];
         for (const gameObject of this.gameObjects) {
@@ -575,7 +575,7 @@ export class Game {
      * game.GetGameObjectsByName('exampleName');
      */
     GetGameObjectsByName(name: string): Array<GameObject> {
-        if (typeof name != "string")
+        if (typeof name !== "string")
             throw new Error("Name of object must be string!");
         const result = [];
         for (const gameObject of this.gameObjects) {
@@ -592,7 +592,7 @@ export class Game {
      * game.GetGameObjectsByTag('exampleTag');
      */
     GetGameObjectsByTag(tag: string): Array<GameObject> {
-        if (typeof tag != "string")
+        if (typeof tag !== "string")
             throw new Error("Name of object must be string!");
         const result = [];
         for (const gameObject of this.gameObjects) {

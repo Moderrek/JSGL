@@ -1,10 +1,13 @@
 /**
- * Speedy floor faster than Math.floor(a)
+ * Rounds a number down to the nearest integer, like `Math.floor`.
  * @param a Value to floor
  * @returns The floored number
+ * @example
+ * floor(2.7); // 2
+ * floor(-1.5); // -2
  */
 export function floor(a: number) {
-    return a | a;
+    return Math.floor(a);
 }
 /**
  * Checks is number in range

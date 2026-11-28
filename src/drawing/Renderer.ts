@@ -46,7 +46,7 @@ export class Renderer {
 
         const canvas = this.handler.canvas;
         const parent = canvas.parentElement;
-        if (parent == null) throw new Error("Parent cannot be null!");
+        if (parent === null) throw new Error("Parent cannot be null!");
         const maxWidth = parent.clientWidth;
         const maxHeight = parent.clientHeight;
 
@@ -92,7 +92,7 @@ export class Renderer {
      */
     public get ctx(): CanvasRenderingContext2D {
         const context = this.handler.canvas.getContext("2d");
-        if (context == null)
+        if (context === null)
             throw new Error("There was a problem during getting the context");
         return context;
     }
