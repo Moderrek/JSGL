@@ -16,3 +16,4 @@ tsconfig.json
 .eslintignore
 .eslintrc.cjs
 vite.config.ts
+.editorconfig

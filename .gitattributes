@@ -1,2 +1,7 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Store and check out text files with LF line endings (also on Windows)
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.mp3 binary
