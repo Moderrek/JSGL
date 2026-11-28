@@ -19,6 +19,11 @@ import type TickEvent from "@/events/TickEvent";
 import type GameStartEvent from "@/events/GameStartEvent";
 
 import { IsInRange, RandomInRange, floor } from "@/utils/math/MathUtils";
+import {
+    isTypingTarget,
+    shouldPreventDefault,
+    toKeyName,
+} from "@/utils/keyboard";
 
 /**
  * @group Important Classes
@@ -108,17 +113,16 @@ export class Game {
 
         document.addEventListener("keydown", event => {
             if (event.defaultPrevented) return;
-            event.preventDefault();
-            // TODO: create function to convert event.code to key name
-            const code = event.code.toLowerCase().replace("key", "");
-            this.input.keysDown.add(code);
+            // Typing in a text field on the page is not game input
+            if (isTypingTarget(event.target)) return;
+            if (shouldPreventDefault(event)) event.preventDefault();
+            this.input.keysDown.add(toKeyName(event.code));
         });
         document.addEventListener("keyup", event => {
             if (event.defaultPrevented) return;
-            event.preventDefault();
-            // TODO: create function to convert event.code to key name
-            const code = event.code.toLowerCase().replace("key", "");
-            this.input.keysUp.add(code);
+            if (isTypingTarget(event.target)) return;
+            if (shouldPreventDefault(event)) event.preventDefault();
+            this.input.keysUp.add(toKeyName(event.code));
         });
     }
 
