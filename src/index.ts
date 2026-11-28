@@ -39,7 +39,6 @@ export * from "./structs/Shadow";
 export * from "./Input";
 export * from "./Game";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function msg(type: string, message: any) {
     const date = new Date();
     const hours = date.getHours().toString().padStart(2, "0");
@@ -52,17 +51,14 @@ export function msg(type: string, message: any) {
     );
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function log(message: any) {
     msg("LOG", message);
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function warn(message: any) {
     msg("WARN", message);
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function error(message: any) {
     msg("ERR", message);
 }

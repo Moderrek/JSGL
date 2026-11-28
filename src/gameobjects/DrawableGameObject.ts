@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-empty-function */
-/* eslint-disable @typescript-eslint/no-unused-vars */
+/* oxlint-disable no-unused-vars -- empty methods with parameters are meant to be overridden */
 import GameObject from "@/gameobjects/GameObject";
 import type DrawEvent from "@/events/DrawEvent";
 import { IsInRange } from "@/utils/math/MathUtils";

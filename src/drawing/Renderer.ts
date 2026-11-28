@@ -476,44 +476,6 @@ export class Renderer {
             { color: "red", borderColor: "red" },
         );
     }
-
-    // /**
-    //  * Draws text.
-    //  * @method
-    //  * @param content - Text content
-    //  * @param worldX - World X-coordinate
-    //  * @param worldY - World Y-coordinate
-    //  * @param font - Font name
-    //  * @param fontSize - Font size (grid)
-    //  * @since v1.0.8
-    //  */
-    // public drawText(
-    //     content: string,
-    //     worldX: number,
-    //     worldY: number,
-    //     drawSettings?: DrawSettings,
-    //     font = 'serif',
-    //     fontSize = 1){
-    //     drawSettings = this.combineDrawSettings(drawSettings);
-    //     const dx = this.scale(worldX - this.handler.canvasViewOffset.x);
-    //     const dy = this.scale(worldY - this.handler.canvasViewOffset.y);
-    //     const dh = this.scale(fontSize);
-    //     this.ctx.font = `${dh}px ${font}`;
-    //     const dw = this.ctx.measureText(content).width;
-    //     this.ctx.save();
-    //     this.ctx.translate(dx + dw / 2, dy + dh / 2);
-    //     if (drawSettings.angle !== undefined){
-    //         if (drawSettings.rotationStyle === RotationStyle.allAround){
-    //             this.ctx.rotate(Rotation.ToRadians(drawSettings.angle));
-    //         }
-    //     }
-    //     this.ctx.translate(- dx - dw / 2, - dy - dh / 2);
-    //     if (drawSettings.fill)
-    //         this.ctx.fillText(content, dx, dy, dw);
-    //     if (drawSettings.border)
-    //         this.ctx.strokeText(content, dx, dy, dw);
-    //     this.ctx.restore();
-    // }
 }
 
 export default Renderer;

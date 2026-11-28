@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-empty-function */
-/* eslint-disable @typescript-eslint/no-unused-vars */
+/* oxlint-disable no-unused-vars -- empty methods with parameters are meant to be overridden */
 import Transform from "@/structs/Transform";
 
 import type {
