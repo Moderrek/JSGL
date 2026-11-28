@@ -11,8 +11,14 @@ export default defineConfig({
     build: {
         lib: {
             entry: "src/index.ts",
+            // Global name for <script> tags (UMD build): window.JSGL
             name: "JSGL",
-            fileName: (format: string) => `jsgl.${format}.js`,
+            formats: ["es", "cjs", "umd"],
+            fileName: format => {
+                // The package is "type": "module", so CommonJS needs the .cjs extension
+                if (format === "cjs") return "jsgl.cjs";
+                return `jsgl.${format}.js`;
+            },
         },
         sourcemap: true,
     },
