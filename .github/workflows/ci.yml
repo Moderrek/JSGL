@@ -1,0 +1,47 @@
+# Checks every push and pull request: lint, formatting, types, tests and build.
+name: CI
+
+on:
+    push:
+        branches: [release, "dev/**"]
+    pull_request:
+
+jobs:
+    node:
+        name: Node ${{ matrix.node }}
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                node: [22, 24]
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: ${{ matrix.node }}
+            # No lockfile is committed, so `npm ci` is not available
+            - run: npm install
+            - run: npm run lint
+            - run: npm run format:check
+            - run: npm run typecheck
+            - run: npm test
+            - run: npm run build
+            - name: Smoke test the built package
+              run: |
+                  node -e "const { Vector2 } = require('./dist/jsgl.cjs'); console.log(new Vector2(1, 2))"
+                  node --input-type=module -e "import { Vector2 } from './dist/jsgl.es.js'; console.log(new Vector2(1, 2))"
+
+    bun:
+        name: Bun
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v7
+            - uses: oven-sh/setup-bun@v2
+            - run: bun install
+            # --bun runs the scripts with the Bun runtime instead of Node
+            - run: bun --bun run test
+            - run: bun --bun run build
+            - name: Smoke test the built package
+              run: |
+                  bun -e "const { Vector2 } = require('./dist/jsgl.cjs'); console.log(new Vector2(1, 2))"
+                  bun -e "import { Vector2 } from './dist/jsgl.es.js'; console.log(new Vector2(1, 2))"

@@ -1,0 +1,46 @@
+# Publishes the package to npm when a GitHub release is published.
+#
+# Uses npm trusted publishing (OIDC): no NPM_TOKEN secret is needed, and npm adds
+# provenance automatically. One-time setup on npmjs.com:
+#   package settings -> Trusted Publisher -> GitHub Actions,
+#   repository Moderrek/JSGL, workflow file "publish.yml".
+name: Publish
+
+on:
+    release:
+        types: [published]
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            id-token: write # required for trusted publishing and provenance
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  registry-url: https://registry.npmjs.org
+            - run: npm install -g npm@latest
+            - run: npm install
+
+            - name: Check that the release tag matches package.json
+              run: |
+                  VERSION="$(node -p "require('./package.json').version")"
+                  TAG="${GITHUB_REF_NAME#v}"
+                  if [ "$VERSION" != "$TAG" ]; then
+                      echo "Release tag $GITHUB_REF_NAME does not match package.json version $VERSION"
+                      exit 1
+                  fi
+
+            # prepublishOnly runs lint, typecheck, tests and build before publishing.
+            # Pre-releases (e.g. 2.1.0-beta.1) go to the "next" tag, so `npm i` keeps installing the stable version.
+            - name: Publish
+              run: |
+                  VERSION="$(node -p "require('./package.json').version")"
+                  if [[ "$VERSION" == *-* ]]; then
+                      npm publish --access public --tag next
+                  else
+                      npm publish --access public
+                  fi
