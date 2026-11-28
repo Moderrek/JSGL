@@ -1,5 +1,5 @@
-import GameEvent from "@/events/GameEvent";
-import { Listener, ListenerID } from "@/structs/Listener";
+import type GameEvent from "@/events/GameEvent";
+import type { Listener, ListenerID } from "@/structs/Listener";
 
 export type SignalChannel = string;
 

@@ -1,21 +1,22 @@
 import Input from "@/Input";
 import Signals, { type SignalChannel } from "@/events/Signals";
 import Renderer from "@/drawing/Renderer";
-import { Resource, ResourceType } from "@/structs/Resource";
-import { GameSettings, defaultGameSettings } from "@/structs/GameSettings";
+import type { Resource, ResourceType } from "@/structs/Resource";
+import type { GameSettings } from "@/structs/GameSettings";
+import { defaultGameSettings } from "@/structs/GameSettings";
 import Vector2 from "@/structs/Vector2";
 
 import GameObject from "@/gameobjects/GameObject";
 import ClickableGameObject from "@/gameobjects/ClickableGameObject";
 import DrawableGameObject from "@/gameobjects/DrawableGameObject";
 
-import GameEvent from "@/events/GameEvent";
-import MouseEvent from "@/events/input/MouseEvent";
-import GameObjectSpawnEvent from "@/events/gameobject/GameObjectSpawnEvent";
-import GameObjectDestroyEvent from "@/events/gameobject/GameObjectDestroyEvent";
-import DrawEvent from "@/events/DrawEvent";
-import TickEvent from "@/events/TickEvent";
-import GameStartEvent from "@/events/GameStartEvent";
+import type GameEvent from "@/events/GameEvent";
+import type MouseEvent from "@/events/input/MouseEvent";
+import type GameObjectSpawnEvent from "@/events/gameobject/GameObjectSpawnEvent";
+import type GameObjectDestroyEvent from "@/events/gameobject/GameObjectDestroyEvent";
+import type DrawEvent from "@/events/DrawEvent";
+import type TickEvent from "@/events/TickEvent";
+import type GameStartEvent from "@/events/GameStartEvent";
 
 import { IsInRange, RandomInRange, floor } from "@/utils/math/MathUtils";
 

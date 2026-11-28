@@ -2,7 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import Transform from "@/structs/Transform";
 
-import {
+import type {
     TickEvent,
     GameObjectSpawnEvent,
     GameObjectDestroyEvent,

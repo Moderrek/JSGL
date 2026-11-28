@@ -1,7 +1,5 @@
-import {
-    ExampleHTMLProperties,
-    exampleHTMLDefaultProperties,
-} from "../structs/ExampleHTMLProperties";
+import type { ExampleHTMLProperties } from "../structs/ExampleHTMLProperties";
+import { exampleHTMLDefaultProperties } from "../structs/ExampleHTMLProperties";
 
 /**
  * Helps with creating game page.

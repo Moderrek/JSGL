@@ -1,9 +1,8 @@
 import { Game } from "../Game";
-import {
-    ExampleHTMLProperties,
-    exampleHTMLDefaultProperties,
-} from "../structs/ExampleHTMLProperties";
-import { GameSettings, defaultGameSettings } from "../structs/GameSettings";
+import type { ExampleHTMLProperties } from "../structs/ExampleHTMLProperties";
+import { exampleHTMLDefaultProperties } from "../structs/ExampleHTMLProperties";
+import type { GameSettings } from "../structs/GameSettings";
+import { defaultGameSettings } from "../structs/GameSettings";
 import { ExampleHTML } from "./ExampleHTML";
 
 /**

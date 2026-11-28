@@ -1,5 +1,6 @@
 import Shape from "@/gameobjects//Shape";
-import { DrawSettings, defaultDrawSettings } from "@/structs/DrawSettings";
+import type { DrawSettings } from "@/structs/DrawSettings";
+import { defaultDrawSettings } from "@/structs/DrawSettings";
 
 import type ShapeType from "@/enums/ShapeType";
 

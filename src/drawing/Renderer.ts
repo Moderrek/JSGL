@@ -1,8 +1,9 @@
-import { Game } from "../Game";
-import { Sprite } from "../gameobjects/Sprite";
+import type { Game } from "../Game";
+import type { Sprite } from "../gameobjects/Sprite";
 import { Vector2 } from "../structs/Vector2";
-import { DrawSettings, defaultDrawSettings } from "../structs/DrawSettings";
-import { ClickableGameObject } from "../gameobjects/ClickableGameObject";
+import type { DrawSettings } from "../structs/DrawSettings";
+import { defaultDrawSettings } from "../structs/DrawSettings";
+import type { ClickableGameObject } from "../gameobjects/ClickableGameObject";
 import { Clamp01 } from "../utils/math/MathUtils";
 import { RotationStyle } from "../enums/RotationStyle";
 import { Rotation } from "../structs/Rotation";

@@ -1,5 +1,5 @@
 import { RotationStyle } from "../enums/RotationStyle";
-import { Shadow } from "./Shadow";
+import type { Shadow } from "./Shadow";
 
 /**
  * Represents renderer properties

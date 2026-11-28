@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-empty-function */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import GameObject from "@/gameobjects/GameObject";
-import DrawEvent from "@/events/DrawEvent";
+import type DrawEvent from "@/events/DrawEvent";
 import { IsInRange } from "@/utils/math/MathUtils";
 
 /**

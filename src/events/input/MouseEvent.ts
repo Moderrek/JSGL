@@ -1,4 +1,4 @@
-import GameEvent from "@/events/GameEvent";
+import type GameEvent from "@/events/GameEvent";
 
 import type Vector2 from "@/structs/Vector2";
 
