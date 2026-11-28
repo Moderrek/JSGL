@@ -21,6 +21,9 @@ export default defineConfig({
             },
         },
         sourcemap: true,
+        // Keep readable names (Vector2, Shape...) in the console, errors and stack traces.
+        // Students read this output, and the library is small enough without minification.
+        minify: false,
     },
     plugins: [dts({ insertTypesEntry: true })],
 });
